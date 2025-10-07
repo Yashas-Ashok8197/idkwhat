@@ -1,0 +1,223 @@
+/* ... (previous CSS code remains the same) ... */
+
+/* NEW: Video Player Modal Styles */
+.video-player-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* Black background for player */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* High z-index to overlay everything */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.video-player-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.player-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-video-player {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    /* Hide native controls to use custom ones */
+    /* controls: false; doesn't work directly in CSS, handled by JS controlslist */
+}
+
+/* Close button for the player modal */
+.close-player-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: #FFF;
+    font-size: 1.5em;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2001;
+    transition: background-color 0.2s ease;
+}
+
+.close-player-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+
+/* Custom Player Controls Overlay */
+.player-controls-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+    padding: 20px 40px 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 2001;
+}
+
+/* Show controls on player hover */
+.player-container:hover .player-controls-overlay,
+.player-controls-overlay.active { /* 'active' for touch devices/permanent show */
+    opacity: 1;
+    visibility: visible;
+}
+
+
+.player-controls-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-left-controls, .player-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.player-btn {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+
+.player-btn:hover {
+    color: #E50914; /* Netflix red hover */
+}
+
+/* Volume Control */
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#volume-slider {
+    width: 80px;
+    height: 4px;
+    background: #555;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #E50914;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-top: -4px; /* Adjust thumb position */
+}
+
+#volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #E50914;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+.time-display {
+    font-size: 0.9em;
+    color: #C0C0C0;
+}
+
+/* Seek Bar */
+.player-progress-bar-area {
+    width: 100%;
+    height: 20px; /* clickable area */
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.player-seek-bar-bg {
+    flex-grow: 1;
+    height: 5px;
+    background-color: #555;
+    border-radius: 3px;
+    position: relative;
+}
+
+.player-seek-bar-progress {
+    height: 100%;
+    width: 0%;
+    background-color: #E50914;
+    border-radius: 3px;
+}
+
+.player-seek-handle {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 0%; /* Will be updated by JS */
+    width: 12px;
+    height: 12px;
+    background-color: #E50914;
+    border-radius: 50%;
+    display: none; /* Show on hover/active */
+}
+
+.player-progress-bar-area:hover .player-seek-handle,
+.player-seek-handle.active {
+    display: block;
+}
+
+/* Mobile responsive for player */
+@media (max-width: 768px) {
+    .player-controls-overlay {
+        padding: 10px 20px;
+    }
+
+    .player-left-controls, .player-right-controls {
+        gap: 8px;
+    }
+
+    .player-btn {
+        font-size: 1em;
+    }
+
+    #volume-slider {
+        width: 60px;
+    }
+
+    .time-display {
+        font-size: 0.8em;
+    }
+
+    .close-player-btn {
+        top: 10px;
+        right: 15px;
+        font-size: 1.2em;
+        padding: 8px 12px;
+    }
+}
